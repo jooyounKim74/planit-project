@@ -1,0 +1,293 @@
+.calendar-search-root {
+  padding: 20px 24px;
+  background: #f5efe7; /* 커피우유 배경 (기본 List/Calendar와 동일) */
+  min-height: calc(100vh - 180px); /* 헤더/푸터 제외 */
+  max-height: calc(100vh - 180px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================================
+   상단 헤더/요약
+================================ */
+.calendar-search-header {
+  margin-bottom: 16px;
+  flex-shrink: 0; /* 헤더 크기 고정 */
+}
+
+.search-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.search-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  color: #1c2a44; /* 네이비 타이틀 */
+}
+
+/* 뒤로가기 버튼: calendar-btn-secondary 톤으로 변경 */
+.btn-back-calendar {
+  border: none;
+  background: #e5e7eb;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #374151;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-back-calendar:hover {
+  background: #d1d5db;
+  transform: translateY(-1px);
+}
+
+.search-summary-row {
+  font-size: 13px;
+  color: #555;
+}
+
+.keyword-label strong {
+  color: #1c2a44;
+}
+
+.summary-divider {
+  margin: 0 8px;
+  color: #d1c3b4;
+}
+
+/* ================================
+   본문 / 리스트 카드
+================================ */
+.calendar-search-body {
+  background: #ffffff;
+  border-radius: 18px; /* 캘린더 카드와 통일 */
+  padding: 0 0 4px;    /* 하단에만 살짝 여백 */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e1d9cf;
+  flex: 1;             /* 남은 공간 차지 */
+  overflow-y: auto;    /* 리스트 영역만 스크롤 */
+  overflow-x: hidden;  /* 가로 스크롤 방지 */
+  min-height: 0;       /* flex 자식이 부모를 넘지 않도록 */
+}
+
+.search-msg {
+  padding: 40px 24px;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+.search-error {
+  color: #c24141;
+}
+
+/* ================================
+   섹션 (오늘 이후 / 오늘 이전)
+================================ */
+
+/* 브라우저 기본 margin 제거 */
+.calendar-search-section {
+  margin: 0;
+}
+
+/* 오늘 이후 섹션과 오늘 이전 섹션 사이 간격 */
+.calendar-search-section + .calendar-search-section {
+  margin-top: 8px;
+}
+
+.calendar-search-section .section-header {
+  padding: 10px 24px;
+  background: #f8f2ea;
+  color: #5b4335;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid #e7ddd1;
+}
+
+.calendar-search-section .section-header.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+/* ================================
+   리스트 스타일
+================================ */
+.event-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.event-item {
+  border-bottom: 1px solid #f0e6d8;
+}
+
+.event-item:last-child {
+  border-bottom: none;
+}
+
+.event-link {
+  display: block;
+  padding: 12px 24px;  /* 좌우 여백 넉넉하게 */
+  font-size: 13px;
+  text-decoration: none;
+  color: #333;
+  transition: background 0.2s; /* transform 제거해서 가로 스크롤 방지 */
+}
+
+.event-link:hover {
+  background: #f8f2ea; /* 캘린더 테이블 헤더 톤과 맞춤 */
+}
+
+/* 날짜와 시간 */
+.event-date {
+  display: inline-block;
+  min-width: 110px;
+  font-weight: 600;
+  margin-right: 12px;
+  color: #1c2a44;              /* 네이비 */
+}
+
+.event-time {
+  display: inline-block;
+  min-width: 140px;
+  margin-right: 8px;
+  color: #5b4335;
+  font-size: 12px;
+}
+
+/* 중요도 / 태그 */
+.event-tag {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #d6c9bb;
+  background: #f9f3ea;
+  color: #6b4e32;
+  vertical-align: middle;
+}
+
+/* 중요도용 태그: 캘린더 경고 버튼 톤에 맞춤 */
+.event-tag.importance {
+  border-color: #f0b27a;
+  background: #fdebd0;
+  color: #a04000;
+}
+
+/* 제목과 내용 */
+.event-title {
+  font-weight: 600;
+  color: #1c2a44;
+}
+
+.event-content {
+  color: #666;
+  margin-left: 4px;
+  font-size: 13px;
+}
+
+/* ================================
+   하단 페이징 영역 (중앙 정렬)
+================================ */
+.calendar-search-footer {
+  margin-top: 10px;
+  padding: 10px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-btn {
+  background: #e5e7eb;
+  border: none;
+  color: #374151;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 56px;
+}
+
+.page-btn:hover:not(:disabled) {
+  background: #d1d5db;
+  transform: translateY(-1px);
+}
+
+.page-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.page-numbers {
+  display: flex;
+  gap: 4px;
+}
+
+.page-num-btn {
+  border: none;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  background: transparent;
+  color: #374151;
+  transition: all 0.2s;
+}
+
+.page-num-btn:hover {
+  background: #e5e7eb;
+}
+
+.page-num-btn.active {
+  background: #1c2a44;
+  color: #f5efe7;
+}
+
+/* 반응형 */
+@media (max-width: 640px) {
+  .calendar-search-root {
+    padding: 16px 12px;
+  }
+
+  .calendar-search-body {
+    border-radius: 14px;
+  }
+
+  .event-link {
+    padding: 10px 14px;
+  }
+
+  .event-date {
+    display: block;
+    margin-bottom: 4px;
+    min-width: auto;
+  }
+
+  .event-time {
+    min-width: auto;
+    display: inline-block;
+  }
+
+  .calendar-search-footer {
+    padding-top: 8px;
+  }
+}

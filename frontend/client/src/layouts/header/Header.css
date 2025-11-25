@@ -1,0 +1,227 @@
+/* 전체 검색 영역 배경 – 온보딩 배경과 맞춤 */
+.search-layout {
+  background: #f5f6fa;      /* var(--bg-light) 대신 고정 */
+  position: relative;       /* detail-layer 절대 위치 기준 */
+  z-index: 10;
+}
+
+/* 상단 헤더 – 온보딩 미니헤더와 동일 네이비 */
+.search-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 24px;
+  background: #1c2a44;      /* 메인 네이비 */
+  border-bottom: 1px solid #152034;
+}
+
+/* 로고 이미지 (온보딩과 비슷한 크기) */
+.logo-image {
+  height: 40px;
+  cursor: pointer;
+}
+
+/* 중앙 키워드 검색 영역 */
+.header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* 검색 인풋 */
+.keyword-input {
+  width: 50%;
+  max-width: 420px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #c4cede;   /* 연한 블루톤 보더 */
+  background: #f9fbff;
+  color: #1c2a44;
+  font-size: 14px;
+}
+
+.keyword-input::placeholder {
+  color: #9aa6c0;
+}
+
+.keyword-input:focus {
+  outline: none;
+  border-color: #3a6ff2;
+  box-shadow: 0 0 0 2px rgba(58, 111, 242, 0.16);
+}
+
+/* 버튼 (상세검색 / 검색 공통) – 네이비 계열 */
+.detail-btn,
+.search-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #f5efe7;
+  background: #f5efe7;
+  color: #5b4335;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.detail-btn:hover,
+.search-btn:hover {
+  background: #ffffff;
+  color: #5b4335;
+  border-color: #f5efe7;
+}
+
+/* 우측 계정 영역 */
+.account-area {
+  display: flex;
+  align-items: center;
+}
+
+/* 계정 드롭다운 토글 */
+.account-dropdown {
+  position: relative;
+}
+
+.account-toggle {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #f5efe7;
+  background: #f5efe7;
+  color: #5b4335;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.account-toggle:hover {
+  background: #ffffff;
+  border-color: #f5efe7;
+  color: #5b4335;
+}
+
+/* 계정 드롭다운 메뉴 */
+.account-menu {
+  position: absolute;
+  right: 0;
+  margin-top: 4px;
+  list-style: none;
+  padding: 8px 0;
+  background: #ffffff;
+  border: 1px solid #e0d8cf;
+  border-radius: 8px;
+  min-width: 140px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+}
+
+.account-menu li {
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #5b4335;
+}
+
+.account-menu li:hover {
+  background: #f5efe7;
+  color: #3c2a1f; 
+}
+
+/* ===== 상세 검색 레이어 (플로팅, 캘린더 영역 위에만) ===== */
+.detail-layer {
+  position: absolute;
+  top: 100%;              /* 헤더 바로 아래 */
+  margin-top: 8px;        /* 헤더와 살짝 간격 */
+
+  left: 260px;            /* Sidebar(240px) + 여유 20px */
+  right: 24px;            /* 헤더 padding-right와 맞춤 */
+
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 2px solid #1c2a44;     /* 네이비 보더 */
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  z-index: 20;
+}
+
+/* 상세 검색 제목 */
+.detail-title {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1c2a44;
+}
+
+/* 한 줄 레이아웃 (라벨 + 입력 그룹) */
+.detail-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* 왼쪽 라벨 */
+.detail-label {
+  width: 60px;
+  font-weight: 600;
+  color: #1c2a44;
+}
+
+/* 오른쪽 입력 그룹 */
+.detail-input-group {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 날짜 구분자 ~ */
+.date-separator {
+  margin: 0 4px;
+}
+
+/* 상태 체크박스 그룹 (예정 / 완료) */
+.detail-row .detail-input-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;          /* 체크박스와 텍스트 간격 */
+  margin-right: 12px;
+  font-size: 13px;
+  color: #36435c;
+}
+
+/* 중요도 라디오 그룹 내 라벨 간격 + 버튼/텍스트 사이 여백 */
+.importance-group label {
+  margin-right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;          /* 라디오와 텍스트 간격 */
+  font-size: 13px;
+  color: #36435c;
+}
+
+/* 상세검색 버튼 영역 (오른쪽 정렬) */
+.detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* 상세검색 - 재설정 버튼 */
+.reset-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid #c0c6d4;
+  background: #ffffff;
+  color: #555f78;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* 상세검색 - 검색 버튼 (레이어 안) */
+.detail-actions .search-btn {
+  border-color: #1c2a44;
+  background: #1c2a44;
+  color: #ffffff;
+}
+
+.detail-actions .search-btn:hover {
+  background: #243456;  /* 조금 더 어두운 네이비 */
+}

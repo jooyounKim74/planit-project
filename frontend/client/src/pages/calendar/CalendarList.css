@@ -1,0 +1,680 @@
+/* ================================
+   캘린더 전체 래퍼 (Planit 톤)
+================================ */
+.calendar-wrapper {
+  position: relative;
+  background: #f5efe7;           /* 커피우유 배경 */
+  border-radius: 18px;
+  padding: 10px 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* FullCalendar 루트 */
+.calendar-wrapper .fc {
+  font-family: inherit;
+  font-size: 14px;
+  flex: 1 1 auto;
+}
+
+.calendar-wrapper .fc .fc-scrollgrid {
+  border: none !important;
+}
+
+/* ================================
+   툴바 영역 (제목 + 버튼)
+================================ */
+.calendar-wrapper .fc .fc-toolbar {
+  margin-bottom: 6px;
+}
+
+.calendar-wrapper .fc .fc-toolbar-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1c2a44;
+}
+
+.calendar-wrapper .fc .fc-button-primary {
+  background-color: #1c2a44;
+  border-color: #1c2a44;
+  text-transform: none;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.calendar-wrapper .fc .fc-button-primary:not(:disabled):hover {
+  background-color: #263656;
+  border-color: #263656;
+}
+
+.calendar-wrapper .fc .fc-button-primary:disabled {
+  background-color: #4b5563;
+  border-color: #4b5563;
+  opacity: 0.7;
+}
+
+/* ================================
+   요일 / 날짜 톤
+================================ */
+.calendar-wrapper .fc .fc-col-header-cell-cushion {
+  color: #4b4b4b !important;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+
+.calendar-wrapper .fc .fc-daygrid-day-number {
+  color: #333 !important;
+  font-size: 13px;
+}
+
+.calendar-wrapper .fc .fc-daygrid-day.fc-day-sat .fc-daygrid-day-number {
+  color: #2563eb !important;
+}
+.calendar-wrapper .fc .fc-daygrid-day.fc-day-sun .fc-daygrid-day-number {
+  color: #dc2626 !important;
+}
+
+.calendar-wrapper .fc .fc-day-today {
+  background: rgba(201, 138, 91, 0.14) !important;
+}
+
+.calendar-wrapper .fc .fc-daygrid-day:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* 날짜 셀 */
+.calendar-wrapper .fc .fc-daygrid-day {
+  overflow: hidden;
+  position: relative;
+}
+
+/* 날짜 셀 내부 프레임 */
+.calendar-wrapper .fc .fc-daygrid-day-frame {
+  padding: 1px 2px !important;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-wrapper .fc .fc-daygrid-day-top {
+  padding: 2px 3px !important;
+  flex-shrink: 0;
+}
+
+/* 🔸 이벤트 영역: 높이/overflow 건드리지 말고 margin만 */
+.calendar-wrapper .fc .fc-daygrid-day-events {
+  margin-top: 2px;
+}
+
+/* 이벤트 harness 간 간격 */
+.calendar-wrapper .fc .fc-daygrid-event-harness {
+  margin-bottom: 2px;
+}
+
+/* ================================
+   이벤트(일정) 스타일
+================================ */
+.calendar-wrapper .fc .fc-event {
+  background: #ffffff;
+  border: 1px solid #c98a5b;
+  color: #1c2a44;
+  border-radius: 10px;
+  padding: 1px 4px;
+  margin: 1px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-wrapper .fc .fc-event-title {
+  color: #1c2a44 !important;
+  font-weight: 500;
+  font-size: 12px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  max-width: 100%;
+}
+
+.calendar-wrapper .fc .fc-event-title-container {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 더보기 링크 */
+.calendar-wrapper .fc .fc-more-link {
+  color: #1c2a44;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+  display: inline-block;
+  text-align: left;
+  background: rgba(201, 138, 91, 0.1);
+  border-radius: 4px;
+  margin: 2px 0;
+  width: auto;
+}
+
+.calendar-wrapper .fc .fc-more-link:hover {
+  background: rgba(201, 138, 91, 0.2);
+}
+
+.calendar-wrapper .fc .fc-daygrid-more-link {
+  text-align: left;
+  padding-left: 4px;
+}
+
+/* 팝오버 */
+.calendar-wrapper .fc .fc-popover {
+  background: #ffffff !important;
+  border: 2px solid #c98a5b !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 9999 !important;
+  opacity: 1 !important;
+  min-width: 280px;
+  position: absolute !important;
+}
+
+.calendar-wrapper .fc .fc-more-popover {
+  position: absolute !important;
+}
+
+.calendar-wrapper .fc .fc-popover-body .fc-daygrid-event-harness {
+  margin-bottom: 0;
+}
+
+.calendar-wrapper .fc .fc-popover-header {
+  background-color: #1c2a44 !important;
+  color: #f5efe7 !important;
+  font-weight: 600;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid #c98a5b !important;
+  border-radius: 10px 10px 0 0 !important;
+  font-size: 14px;
+}
+
+.calendar-wrapper .fc .fc-popover-body {
+  padding: 12px !important;
+  background: #ffffff !important;
+}
+
+.calendar-wrapper .fc .fc-popover-close {
+  color: #f5efe7 !important;
+  opacity: 0.9 !important;
+  font-size: 18px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-wrapper .fc .fc-popover-close:hover {
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.calendar-wrapper .fc .fc-popover .fc-event {
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.calendar-wrapper .fc .fc-popover .fc-event:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ================================
+   주간/일간 뷰 타임라인
+================================ */
+.calendar-wrapper .fc .fc-timegrid-slot {
+  height: 1.8em;
+}
+
+.calendar-wrapper .fc .fc-timegrid-axis-cushion {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+/* ================================
+   Tooltip
+================================ */
+.calendar-tooltip {
+  position: absolute;
+  background: #ffffff;
+  padding: 14px 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border: 2px solid #c98a5b;
+  z-index: 10000;
+  min-width: 240px;
+  max-width: 320px;
+  opacity: 1 !important;
+  pointer-events: auto;
+  animation: tooltipFadeIn 0.2s ease-out;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.calendar-tooltip::before {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 0 8px 10px;
+  border-color: transparent transparent transparent #c98a5b;
+}
+
+.calendar-tooltip::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 7px 0 7px 9px;
+  border-color: transparent transparent transparent #ffffff;
+}
+
+.calendar-tooltip h4 {
+  margin: 0 0 10px 0 !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #1c2a44 !important;
+  word-break: break-word;
+  line-height: 1.4;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e7ddd1;
+}
+
+.calendar-tooltip p {
+  margin: 6px 0 !important;
+  font-size: 13px !important;
+  color: #5b4335 !important;
+  line-height: 1.6;
+}
+
+.calendar-tooltip p strong {
+  font-weight: 600;
+  color: #1c2a44;
+  margin-right: 6px;
+}
+
+.calendar-tooltip > div:last-child {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e7ddd1;
+}
+
+.calendar-tooltip button {
+  flex: 1;
+  padding: 8px 16px !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.calendar-tooltip button:first-of-type {
+  background: #1c2a44 !important;
+  color: #f5efe7 !important;
+}
+
+.calendar-tooltip button:first-of-type:hover {
+  background: #263656 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(28, 42, 68, 0.2);
+}
+
+.calendar-tooltip button:last-of-type {
+  background: #e5e7eb !important;
+  color: #374151 !important;
+}
+
+.calendar-tooltip button:last-of-type:hover {
+  background: #d1d5db !important;
+}
+
+/* ================================
+   상세 / 쓰기 / 수정 공통 레이아웃
+================================ */
+.calendar-page {
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px 12px;
+  background: #f5efe7;
+  box-sizing: border-box;
+}
+
+.calendar-card {
+  width: 100%;
+  max-width: 840px;
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e1d9cf;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.calendar-card-header {
+  padding: 14px 20px;
+  background: #1c2a44;
+  color: #f5efe7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-card-header h3,
+.calendar-card-header h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.calendar-card-body {
+  padding: 18px 20px 20px;
+}
+
+.calendar-table,
+.calendar-form-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: #333;
+}
+
+.calendar-table th {
+  width: 120px;
+  padding: 8px 10px;
+  background: #f8f2ea;
+  color: #5b4335;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #e7ddd1;
+}
+
+.calendar-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee3d7;
+}
+
+.calendar-form-table td.label-cell {
+  width: 120px;
+  padding: 8px 10px;
+  background: #f8f2ea;
+  color: #5b4335;
+  vertical-align: top;
+  border-bottom: 1px solid #e7ddd1;
+}
+
+.calendar-form-table td.field-cell {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee3d7;
+}
+
+.calendar-card-body .form-control,
+.calendar-card-body .form-select,
+.calendar-card-body textarea,
+.calendar-card-body input[type="text"],
+.calendar-card-body input[type="datetime-local"],
+.calendar-card-body input[type="date"] {
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #d6c9bb;
+  box-shadow: none;
+}
+
+.calendar-card-body .form-control:focus,
+.calendar-card-body .form-select:focus,
+.calendar-card-body textarea:focus,
+.calendar-card-body input[type="text"]:focus,
+.calendar-card-body input[type="datetime-local"]:focus,
+.calendar-card-body input[type="date"]:focus {
+  border-color: #c98a5b;
+  box-shadow: 0 0 0 2px rgba(201, 138, 91, 0.18);
+}
+
+.calendar-time-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.calendar-form-actions {
+  text-align: center;
+  padding-top: 12px;
+}
+
+.calendar-btn-primary,
+.calendar-btn-danger,
+.calendar-btn-secondary,
+.calendar-btn-warning {
+  display: inline-block;
+  min-width: 82px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.calendar-btn-primary {
+  background: #1c2a44;
+  color: #f5efe7;
+}
+
+.calendar-btn-primary:hover {
+  background: #263656;
+}
+
+.calendar-btn-danger {
+  background: #c24141;
+  color: #fff;
+}
+
+.calendar-btn-danger:hover {
+  background: #b02f2f;
+}
+
+.calendar-btn-secondary {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.calendar-btn-secondary:hover {
+  background: #d1d5db;
+}
+
+.calendar-btn-warning {
+  background: #fbbf24;
+  color: #5b4335;
+}
+
+.calendar-btn-warning:hover {
+  background: #f59e0b;
+}
+
+.calendar-list-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #1c2a44;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* 모달 */
+.calendar-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.calendar-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+  min-width: 420px;
+  max-width: 500px;
+  animation: slideUp 0.3s ease-out;
+  border: 2px solid #c98a5b;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.calendar-modal-header {
+  padding: 20px 24px;
+  background: #1c2a44;
+  color: #f5efe7;
+  border-radius: 14px 14px 0 0;
+}
+
+.calendar-modal-header h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.calendar-modal-body {
+  padding: 24px;
+  background: #ffffff;
+}
+
+.calendar-modal-body p {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.calendar-modal-body p:last-child {
+  margin-bottom: 0;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.calendar-modal-footer {
+  padding: 16px 24px;
+  background: #f8f9fa;
+  border-top: 1px solid #e1d9cf;
+  border-radius: 0 0 14px 14px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.calendar-modal-footer .calendar-btn-primary,
+.calendar-modal-footer .calendar-btn-danger,
+.calendar-modal-footer .calendar-btn-secondary,
+.calendar-modal-footer .calendar-btn-warning {
+  margin-right: 0;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .calendar-tooltip {
+    min-width: 260px !important;
+    max-width: calc(100vw - 40px) !important;
+  }
+
+  .calendar-tooltip::before,
+  .calendar-tooltip::after {
+    display: none;
+  }
+
+  .calendar-wrapper .fc .fc-popover {
+    max-height: calc(100vh - 60px) !important;
+  }
+
+  .calendar-wrapper .fc .fc-popover-body {
+    max-height: calc(100vh - 140px) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .calendar-modal {
+    min-width: 90%;
+    max-width: 90%;
+    margin: 0 16px;
+  }
+
+  .calendar-modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .calendar-modal-footer .calendar-btn-primary,
+  .calendar-modal-footer .calendar-btn-danger,
+  .calendar-modal-footer .calendar-btn-secondary,
+  .calendar-modal-footer .calendar-btn-warning {
+    width: 100%;
+    text-align: center;
+  }
+}

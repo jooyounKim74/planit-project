@@ -1,0 +1,297 @@
+/* ================================
+   온보딩 전체 padding (헤더 위/푸터 아래 여백 2px)
+================================ */
+.onboarding-root {
+  padding-top: 2px;
+  padding-bottom: 2px;
+  background: #f5efe7;
+}
+
+/* ================================
+   온보딩 전체 래퍼
+================================ */
+.onboarding-wrapper {
+  height: 100vh;            /* 화면 한 컷 */
+  background: #f5efe7;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================================
+   상단 네이비 미니 헤더
+================================ */
+.onboarding-topbar {
+  width: 100%;
+  background: #1c2a44;
+  padding: 6px 0;
+}
+
+.topbar-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 로고 */
+.topbar-logo img {
+  height: 30px;
+  display: block;
+}
+
+/* 건너뛰기 버튼 */
+.topbar-skip {
+  background: transparent;
+  border: none;
+  color: #f5efe7;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.topbar-skip:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+/* ================================
+   온보딩 메인 영역
+   - 헤더/푸터 사이 남은 공간에서
+     카드가 가로·세로 모두 가운데 오도록
+================================ */
+.onboarding-body {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;   /* 가로 가운데 */
+  align-items: center;       /* 세로 가운데 💡 */
+  padding: 10px 16px;
+  box-sizing: border-box;
+}
+
+/* 카드/슬라이더 컨테이너
+   ▶ 가운데 배치, 너무 작지 않게 적당히 키움
+================================ */
+.onboarding-slider-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 가로 슬라이드 트랙 */
+.onboarding-slider-track {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+/* 개별 슬라이드 */
+.onboarding-slide {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* ================================
+   정사각형 이미지 카드
+================================ */
+.onboarding-illustration {
+  width: min(52vw, 280px);   /* 이전보다 조금 키움 */
+  aspect-ratio: 1 / 1;
+  border-radius: 22px;
+  background: #f3e4d4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.onboarding-illust-img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ================================
+   텍스트 영역
+================================ */
+.onboarding-badge {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a08672;
+  margin-top: 2px;
+}
+
+.onboarding-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #3c2a1f;
+  margin-bottom: 4px;
+}
+
+.onboarding-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #6b5546;
+}
+
+/* ================================
+   CTA 버튼
+================================ */
+.onboarding-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  max-width: 380px;
+  margin: 18px auto 0;
+}
+
+/* Primary: 네이비 버튼 */
+.onboarding-button-primary {
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: #1c2a44;
+  color: #f5efe7;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.onboarding-button-primary:hover {
+  background: #223253;
+  box-shadow: 0 8px 18px rgba(28, 42, 68, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Secondary: 커피우유 버튼 */
+.onboarding-button-secondary {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid #5b4335;
+  background: #f5efe7;
+  color: #5b4335;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.onboarding-button-secondary:hover {
+  background: #efe2d5;
+  transform: translateY(-1px);
+}
+
+/* ================================
+   슬라이드 인디케이터 점
+================================ */
+.onboarding-dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.onboarding-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: none;
+  background: #e2d6c8;
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease, transform 0.1s ease;
+}
+
+.onboarding-dot-active {
+  width: 18px;
+  background: #5b4335;
+  transform: translateY(-1px);
+}
+
+/* ================================
+   반응형
+================================ */
+
+/* 태블릿 이하 */
+@media (max-width: 768px) {
+  .topbar-logo img {
+    height: 26px;
+  }
+
+  .onboarding-body {
+    padding: 8px 10px;
+  }
+
+  .onboarding-slider-container {
+    padding: 16px 14px 18px;
+  }
+
+  .onboarding-illustration {
+    width: min(60vw, 240px);
+  }
+
+  .onboarding-title {
+    font-size: 1.18rem;
+  }
+
+  .onboarding-desc {
+    font-size: 0.9rem;
+  }
+
+  .onboarding-cta {
+    max-width: 100%;
+    margin-top: 14px;
+  }
+}
+
+/* 작은 모바일 */
+@media (max-width: 480px) {
+  .onboarding-body {
+    padding: 6px 8px;
+  }
+
+  .onboarding-slider-container {
+    padding: 14px 10px 16px;
+  }
+
+  .onboarding-illustration {
+    width: min(70vw, 220px);
+    border-radius: 18px;
+  }
+
+  .onboarding-title {
+    font-size: 1.08rem;
+  }
+
+  .onboarding-desc {
+    font-size: 0.86rem;
+  }
+
+  .onboarding-button-primary,
+  .onboarding-button-secondary {
+    font-size: 0.85rem;
+    padding: 9px 12px;
+  }
+}
+
+/* 넓은 데스크탑 */
+@media (min-width: 1280px) {
+  .onboarding-slider-container {
+    max-width: 920px;
+  }
+}

@@ -1,0 +1,40 @@
+/* ================================
+   Footer 전체 영역
+================================ */
+.footer-container {
+  padding: 24px 0;
+  margin-top: 2px;
+  background: #1c2a44;        /* 헤더 / 온보딩 상단과 통일된 네이비 */
+  border-top: 1px solid #152034;
+}
+
+/* ================================
+   텍스트
+================================ */
+.footer-text {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #f5efe7;            /* 밝은 네이비–그레이 (헤더 skip 버튼 컬러와 동일톤) */
+  letter-spacing: 0.02em;
+}
+
+/* 저작권 같은 2줄 구조일 경우 간격 */
+.footer-text span {
+  display: block;
+  margin-top: 4px;  
+  color: #f5efe7;
+  opacity: 0.9;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .footer-container {
+    padding: 20px 0;
+  }
+
+  .footer-text {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}

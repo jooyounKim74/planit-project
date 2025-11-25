@@ -1,0 +1,245 @@
+/* 오버레이 */
+.reminder-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  animation: reminderFadeIn 0.2s ease-in-out;
+}
+
+@keyframes reminderFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 팝업 메인 */
+.reminder-popup {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+  min-width: 420px;
+  max-width: 500px;
+  border: 2px solid #c98a5b;          /* 캘린더/모달과 동일 포인트 컬러 */
+  overflow: hidden;
+  animation: reminderSlideUp 0.3s ease-out;
+}
+
+@keyframes reminderSlideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 헤더 */
+.reminder-header {
+  background: #1c2a44;                /* 캘린더 헤더와 동일 네이비 */
+  color: #f5efe7;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.reminder-icon {
+  font-size: 26px;
+  animation: ringBell 1s ease-in-out infinite;
+}
+
+@keyframes ringBell {
+  0%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(-15deg); }
+  20%, 40% { transform: rotate(15deg); }
+  50%      { transform: rotate(0deg); }
+}
+
+.reminder-header h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  flex: 1;
+}
+
+/* 닫기 버튼: 캘린더 팝오버 close 느낌 유지 */
+.reminder-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  border: none;
+  color: #f5efe7;
+  font-size: 18px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.reminder-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: rotate(90deg);
+}
+
+/* 바디 */
+.reminder-body {
+  padding: 20px 22px;
+  background: #ffffff;
+}
+
+/* 시간 배지: 캘린더 경고 버튼 톤과 맞춤 */
+.reminder-time-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #5b4335;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(251, 191, 36, 0.6);
+  }
+}
+
+.reminder-title {
+  margin: 0 0 12px 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #1c2a44;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.reminder-datetime {
+  font-size: 14px;
+  color: #5b4335;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  background: #f8f2ea;               /* 캘린더 테이블 header 톤 */
+  border-radius: 10px;
+  border-left: 4px solid #c98a5b;
+  font-weight: 500;
+}
+
+.reminder-content {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.7;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 10px;
+  max-height: 120px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.reminder-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.reminder-content::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+
+/* 푸터 */
+.reminder-footer {
+  padding: 14px 20px;
+  background: #f8f9fa;
+  border-top: 1px solid #e1d9cf;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* 버튼: calendar-btn-* 패밀리와 통일 */
+.reminder-btn-primary,
+.reminder-btn-secondary {
+  display: inline-block;
+  min-width: 90px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* 확인 / 이동 등 메인 버튼 */
+.reminder-btn-primary {
+  background: #1c2a44;
+  color: #f5efe7;
+}
+
+.reminder-btn-primary:hover {
+  background: #263656;
+}
+
+/* 닫기 / 나중에 보기 등 서브 버튼 */
+.reminder-btn-secondary {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.reminder-btn-secondary:hover {
+  background: #d1d5db;
+}
+
+/* 반응형 */
+@media (max-width: 640px) {
+  .reminder-popup {
+    min-width: 90%;
+    max-width: 90%;
+    margin: 0 16px;
+  }
+
+  .reminder-header {
+    padding: 14px 16px;
+  }
+
+  .reminder-header h3 {
+    font-size: 16px;
+  }
+
+  .reminder-body {
+    padding: 18px 18px;
+  }
+
+  .reminder-title {
+    font-size: 17px;
+  }
+
+  .reminder-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reminder-btn-primary,
+  .reminder-btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+}

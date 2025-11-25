@@ -1,0 +1,485 @@
+/* ================================
+   전체 Account Wrapper (온보딩 스타일 동일)
+================================ */
+.account-wrapper {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5efe7; /* 온보딩과 동일 */
+}
+
+/* ================================
+   상단 미니헤더 (온보딩 동일 스타일)
+================================ */
+.account-topbar {
+  width: 100%;
+  background: #1c2a44;
+  padding: 6px 0;
+}
+
+.account-topbar-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 로고 */
+.account-topbar-logo img {
+  height: 30px;
+  display: block;
+}
+
+/* 우측 버튼 */
+.account-topbar-skip {
+  background: transparent;
+  border: none;
+  color: #f5efe7;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.account-topbar-skip:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+/* ================================
+   Account 메인 영역 (온보딩 body 중심정렬 규칙 동일)
+================================ */
+.account-body {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* 세로 가운데 */
+  padding: 10px 16px;
+  box-sizing: border-box;
+}
+
+/* ================================
+   기존 account-page → account-body 안에서만 역할
+================================ */
+.account-page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0; /* 위 바디가 전체 중앙정렬 처리 → 개별 패딩 제거 */
+}
+
+/* ===============================
+   카드 컨테이너 (기존 스타일 유지)
+=============================== */
+.account-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 32px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+/* ===============================
+   타이틀 / 텍스트
+=============================== */
+.account-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1c2a44;
+  margin-bottom: 6px;
+}
+
+.account-subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #6b5546;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.account-subtitle-empty {
+  color: #b35a3c;
+}
+
+/* ===============================
+   계정 정보 박스
+=============================== */
+.account-info-box {
+  border-radius: 12px;
+  border: 1px solid #e2d3c6;
+  background: #fdf7f1;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.account-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+.account-info-row + .account-info-row {
+  border-top: 1px dashed #e8d9cb;
+  margin-top: 4px;
+  padding-top: 8px;
+}
+
+.account-info-label {
+  color: #6b5546;
+  font-weight: 600;
+}
+
+.account-info-value {
+  color: #1c2a44;
+  font-weight: 500;
+  text-align: right;
+  word-break: break-all;
+}
+
+/* ================================
+   Form
+================================ */
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.account-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.account-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1c2a44;
+  margin-bottom: 4px;
+}
+
+.account-input {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d1d1;
+  font-size: 14px;
+}
+
+.account-input:focus {
+  outline: none;
+  border-color: #1c2a44;
+  box-shadow: 0 0 0 2px rgba(28, 42, 68, 0.2);
+}
+
+/* ID + 중복확인 한 줄 */
+.account-id-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* 🔥 중복확인 버튼: 한 줄 유지 + 버튼 폭 확보 */
+.account-btn-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  height: 36px;
+  min-width: 84px;
+  white-space: nowrap;
+  border-radius: 8px;
+  border: none;
+  background: #1c2a44;
+  color: #f5efe7;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account-btn-small:hover {
+  background: #253553;
+}
+
+/* ===============================
+   버튼
+=============================== */
+.account-btn-primary {
+  width: 100%;
+  padding: 13px 0;
+  margin-top: 12px;
+  background: #1c2a44;
+  color: #f5efe7;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.account-btn-outline {
+  width: 100%;
+  padding: 11px 0;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #1c2a44;
+  color: #1c2a44;
+  font-size: 14px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.account-btn-secondary {
+  width: 100%;
+  padding: 11px 0;
+  margin-top: 8px;
+  background: #f5efe7;
+  color: #1c2a44;
+  border: 1px solid #1c2a44;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.account-btn-danger {
+  width: 100%;
+  padding: 11px 0;
+  background: #be4b4b;
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: 600;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+/* 버튼 그룹 공통 (간격용) */
+.account-btn-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===============================
+   Footer text
+=============================== */
+.account-footer-text {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: #555;
+}
+
+.account-link {
+  color: #1c2a44;
+  font-weight: 600;
+}
+
+/* ===============================
+   회원가입 전용 간격 줄이기
+=============================== */
+.account-page.signup .account-form {
+  gap: 6px;
+}
+
+.account-page.signup .account-btn-primary {
+  margin-top: 4px;
+}
+
+.account-page.signup .account-btn-secondary {
+  margin-top: 4px;
+}
+
+.account-page.signup .account-footer-text {
+  margin-top: 12px;
+}
+
+/* ====================================
+   헤더 위 2px / 푸터 위 2px 여백 (CSS-only)
+==================================== */
+.account-wrapper::before {
+  content: "";
+  display: block;
+  height: 2px;
+  flex-shrink: 0;
+}
+
+.account-wrapper::after {
+  content: "";
+  display: block;
+  height: 2px;
+  flex-shrink: 0;
+}
+
+/* =================================
+   Account Edit 전용 스타일
+================================= */
+
+/* 수정 화면 카드 살짝 넓게 + 타이틀 아래 여백 */
+.account-card-wide {
+  max-width: 520px;
+}
+
+.account-card-wide .account-title {
+  margin-bottom: 18px; /* 타이틀과 폼 사이 여백 */
+}
+
+/* 테이블 전체 레이아웃 */
+.account-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4px;
+  margin-bottom: 16px;
+}
+
+/* 라벨 셀 */
+.account-td-label {
+  width: 90px;
+  padding: 8px 10px 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b5546;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* 인풋 셀 */
+.account-td-input {
+  padding: 6px 0;
+  vertical-align: middle;
+}
+
+/* 테이블 인풋 공통 */
+.account-table-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d1d1;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+.account-table-input::placeholder {
+  font-size: 12px;
+  color: #b4a49a;
+}
+
+.account-table-input:focus {
+  outline: none;
+  border-color: #1c2a44;
+  box-shadow: 0 0 0 2px rgba(28, 42, 68, 0.16);
+}
+
+/* 읽기 전용 인풋 (계정 ID) */
+.account-table-input-readonly {
+  background: #f3ebe3;
+  color: #7a6a5c;
+  cursor: not-allowed;
+}
+
+/* 행 간 구분선 (살짝만) */
+.account-table tr + tr .account-td-input {
+  border-top: 1px dashed #eadbcc;
+  padding-top: 10px;
+  margin-top: 4px;
+}
+
+/* =================================
+   Account Edit 전용 스타일
+================================= */
+
+/* 수정 화면 카드 살짝 넓게 + 타이틀 아래 여백 */
+.account-card-wide {
+  max-width: 520px;
+}
+
+.account-card-wide .account-title {
+  margin-bottom: 18px; /* 타이틀과 폼 사이 여백 */
+}
+
+/* 테이블 전체 레이아웃 */
+.account-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4px;
+  margin-bottom: 16px;
+}
+
+/* 라벨 셀 */
+.account-td-label {
+  width: 90px;
+  padding: 8px 10px 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b5546;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* 인풋 셀 */
+.account-td-input {
+  padding: 6px 0;
+  vertical-align: middle;
+}
+
+/* 테이블 인풋 공통 */
+.account-table-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d1d1;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+.account-table-input::placeholder {
+  font-size: 12px;
+  color: #b4a49a;
+}
+
+.account-table-input:focus {
+  outline: none;
+  border-color: #1c2a44;
+  box-shadow: 0 0 0 2px rgba(28, 42, 68, 0.16);
+}
+
+/* 읽기 전용 인풋 (계정 ID) */
+.account-table-input-readonly {
+  background: #f3ebe3;
+  color: #7a6a5c;
+  cursor: not-allowed;
+}
+
+/* 행 간 구분선 (살짝만) */
+.account-table tr + tr .account-td-input {
+  border-top: 1px dashed #eadbcc;
+  padding-top: 10px;
+  margin-top: 4px;
+}
+
+/* ✅ 일정 등록 폼에서 내용 영역 키우기 */
+.calendar-content-textarea {
+  min-height: 220px;
+  resize: vertical; /* 필요하면 사용자가 더 늘릴 수 있게 */
+}
+
+/* ===============================
+   반응형
+=============================== */
+@media (max-width: 480px) {
+  .account-card {
+    padding: 24px 20px;
+  }
+
+  .account-topbar-logo img {
+    height: 26px;
+  }
+}

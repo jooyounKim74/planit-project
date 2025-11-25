@@ -1,0 +1,40 @@
+/* 브라우저 전체 높이/폭 사용 */
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* 전체 앱 래퍼: 헤더 / 메인 / 푸터 */
+.App-root {
+  /* ✅ max-width, margin 제거 → 전체 화면 플렉서블 */
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;    /* 위: 헤더 / 가운데: 메인 / 아래: 풋터 */
+  background: #f5efe7;
+
+  padding-top: 2px;          /* 헤더 위 여백 */
+  padding-bottom: 2px;       /* 푸터 아래 여백 */
+  box-sizing: border-box;
+}
+
+/* 가운데 영역: 사이드바 + 메인 캘린더 */
+.App-main {
+  flex: 1;                   /* 헤더/풋터 제외 나머지 전부 */
+  display: flex;
+  min-height: 0;             /* 자식 flex들이 세로로 잘 줄어들게 */
+}
+
+/* 우측 메인 콘텐츠 (캘린더 자리) */
+.App-content {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;             /* 내부 flex가 높이 100% 사용 가능 */
+  background: transparent;
+}

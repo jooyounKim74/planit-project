@@ -1,0 +1,178 @@
+/* ================================
+   좌측 사이드 패널
+================================ */
+.side-panel {
+  width: 240px;
+  background: #1c2a44;            /* 네이비 유지: 좌측 패널은 기본 다크 */
+  padding: 20px 16px;
+  box-sizing: border-box;
+  border-right: 1px solid #152034;
+  color: #f5efe7;                  
+  display: flex;
+  flex-direction: column;
+  margin-top: 2px;
+  flex-shrink: 0;                  /* ✅ 메인 영역이 줄어들 때 사이드바 찌그러지지 않게 */
+}
+
+/* ================================
+   일정 추가 버튼
+================================ */
+.add-event-btn {
+  width: 100%;
+  padding: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #f5efe7;
+  background: #f5efe7;            
+  color: #5b4335;                
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-event-btn:hover {
+  background: #ffffff;
+  color: #5b4335;
+  border-color: #f5efe7;
+}
+
+/* ================================
+   미니 캘린더
+================================ */
+.mini-calendar {
+  margin-top: 20px;
+  background: #ffffff;
+  border: 1px solid #e1d9cf;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 12px;
+  color: #5b4335;                 
+}
+
+/* 캘린더 헤더 */
+.mini-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.mini-cal-month-label {
+  font-weight: 700;
+  font-size: 13px;
+  color: #5b4335;
+}
+
+.mini-cal-nav-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px 6px;
+  font-size: 12px;
+  color: #5b4335;
+}
+
+/* 달력 표 */
+.mini-cal-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.mini-cal-table thead th {
+  font-size: 11px;
+  color: #8a7b6d;
+  padding-bottom: 4px;
+}
+
+.mini-cal-table tbody td {
+  height: 24px;
+  padding: 2px 0;
+}
+
+/* 날짜 스타일 */
+.mini-cal-day {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  border-radius: 50%;
+  font-size: 11px;
+  color: #5b4335;
+  cursor: pointer;                 /* ✅ 날짜 클릭 가능하게 포인터 */
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* 날짜 hover 효과 */
+.mini-cal-day:hover {
+  background: rgba(91, 67, 53, 0.12);  /* ✅ 살짝 브라운 하이라이트 */
+}
+
+/* 오늘 날짜 강조 */
+.mini-cal-day.today {
+  background: #5b4335;      
+  color: #f5efe7;          
+}
+
+/* ================================
+   오늘의 중요 일정
+================================ */
+.today-section {
+  margin-top: 24px;
+}
+
+.today-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f5efe7;          
+  margin-bottom: 10px;
+}
+
+/* 일정 없음 */
+.today-empty {
+  font-size: 12px;
+  color: #c8c3bc;
+}
+
+/* 리스트 */
+.today-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.today-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(245, 239, 231, 0.2); 
+}
+
+.today-item:last-child {
+  border-bottom: none;
+}
+
+/* 시간 */
+.today-time {
+  font-size: 12px;
+  color: #dcd6cf;
+  min-width: 48px;
+}
+
+/* 제목 */
+.today-event-title {
+  font-size: 13px;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+/* 중요 뱃지 */
+.today-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 10px;
+  background: #f5efe7;        
+  color: #5b4335;             
+  font-weight: 600;
+}
